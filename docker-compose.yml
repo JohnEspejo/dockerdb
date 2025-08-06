@@ -2,17 +2,11 @@ version: '3.9'
 
 services:
   sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    build: .
     container_name: adventureworks-sql
-    user: root
-    environment:
-      ACCEPT_EULA: "Y"
-      SA_PASSWORD: "TuPasswordSeguro123!"
     ports:
       - "1433:1433"
     volumes:
-      - ./AdventureWorks2022.bak:/var/opt/mssql/backup/AdventureWorks2022.bak
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
       - sql_data:/var/opt/mssql/data
     restart: unless-stopped
 
